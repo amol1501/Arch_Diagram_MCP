@@ -1,0 +1,24 @@
+{
+  "name": "Azure Three Tier",
+  "direction": "LR",
+  "clusters": [
+    {"id": "azure", "label": "Azure subscription"},
+    {"id": "frontend", "label": "Frontend subnet", "parent": "azure"},
+    {"id": "backend", "label": "Backend subnet", "parent": "azure"}
+  ],
+  "nodes": [
+    {"id": "users", "label": "Users", "icon": "generic.blank.Blank"},
+    {"id": "lb", "label": "Public load balancer", "icon": "azure.network.LoadBalancers", "cluster": "azure"},
+    {"id": "web", "label": "Frontend VMSS", "icon": "azure.compute.VMScaleSet", "cluster": "frontend"},
+    {"id": "api", "label": "Backend VMSS", "icon": "azure.compute.VMScaleSet", "cluster": "backend"},
+    {"id": "db", "label": "PostgreSQL", "icon": "azure.database.DatabaseForPostgresqlServers", "cluster": "azure"},
+    {"id": "vault", "label": "Key Vault", "icon": "azure.security.KeyVaults", "cluster": "azure"}
+  ],
+  "edges": [
+    {"source": "users", "target": "lb", "label": "HTTPS"},
+    {"source": "lb", "target": "web", "label": "443"},
+    {"source": "web", "target": "api", "label": "8080"},
+    {"source": "api", "target": "db", "label": "TLS"},
+    {"source": "api", "target": "vault", "label": "Managed identity", "style": "dashed"}
+  ]
+}
