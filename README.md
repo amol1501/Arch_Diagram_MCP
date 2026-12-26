@@ -22,7 +22,8 @@ New here? Follow the [Quickstart](QUICKSTART.md).
 Python 3.10+ and Graphviz's `dot` executable are required.
 
 ```sh
-cd Arch_Diagram
+git clone https://github.com/amol1501/Arch_Diagram_MCP.git
+cd Arch_Diagram_MCP
 python3 -m venv .venv
 .venv/bin/python -m pip install -e .
 ```

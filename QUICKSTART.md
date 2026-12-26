@@ -13,19 +13,19 @@ Generate editable draw.io, PNG and SVG architecture diagrams from VS Code chat.
 ## 2. Clone and create the venv
 
 ```sh
-git clone https://github.com/amol1501/Onesub.git
-cd Onesub/Arch_Diagram
+git clone https://github.com/amol1501/Arch_Diagram_MCP.git
+cd Arch_Diagram_MCP
 python3 -m venv .venv
 .venv/bin/python -m pip install -e .
 ```
 
 On Windows, use `.venv\Scripts\python` instead of `.venv/bin/python`, and change
 `command` in `.vscode/mcp.json` to
-`${workspaceFolder}/Arch_Diagram/.venv/Scripts/python.exe`.
+`${workspaceFolder}/.venv/Scripts/python.exe`.
 
 ## 3. Check the install
 
-Run from `Arch_Diagram`:
+Run from the repository root:
 
 ```sh
 .venv/bin/python -m unittest discover -s tests
@@ -37,15 +37,15 @@ The diagram is written to `output/azure-three-tier/`. To render it again, add
 
 ## 4. Use it in VS Code
 
-1. Open the repository root (`Onesub`), not the `Arch_Diagram` folder.
+1. Open the `Arch_Diagram_MCP` folder in VS Code.
 2. Run **MCP: List Servers** from the Command Palette, select `arch-diagram`,
    then **Start Server**. Accept the trust prompt.
 3. In Copilot Chat (Agent mode), ask:
 
    > Create an Azure three-tier architecture diagram using arch-diagram.
 
-The server is configured in [`.vscode/mcp.json`](../.vscode/mcp.json), and the
-[`arch-diagram` skill](../.github/skills/arch-diagram/SKILL.md) tells the agent
+The server is configured in [`.vscode/mcp.json`](.vscode/mcp.json), and the
+[`arch-diagram` skill](.github/skills/arch-diagram/SKILL.md) tells the agent
 how to use it. Open `.drawio` results at <https://app.diagrams.net/>.
 
 ## Troubleshooting
@@ -53,7 +53,7 @@ how to use it. Open `.drawio` results at <https://app.diagrams.net/>.
 | Problem | Fix |
 | --- | --- |
 | `Graphviz 'dot' was not found` | Install Graphviz, then restart VS Code |
-| Server does not start | Check that `Arch_Diagram/.venv` exists, then view the server output from **MCP: List Servers** |
+| Server does not start | Check that `.venv` exists, then view the server output from **MCP: List Servers** |
 | `Output already exists` | Set `overwrite=true`, or use a different diagram name |
 | Code changes have no effect | Restart the server |
 
